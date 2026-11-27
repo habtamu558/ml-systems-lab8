@@ -1,0 +1,87 @@
+{
+  "seed": 42,
+  "backend": "onednn",
+  "torch": "2.14.1+cpu",
+  "cpu": "amd64",
+  "variants": {
+    "baseline": {
+      "accuracy": 89.13,
+      "latency_ms": 1.0392499971203506,
+      "size_kb": 811.4501953125,
+      "gzip_kb": 752.6123046875
+    },
+    "pruned": {
+      "accuracy": 90.19,
+      "latency_ms": 0.8834500040393323,
+      "size_kb": 811.5126953125,
+      "gzip_kb": 450.662109375
+    },
+    "distilled": {
+      "accuracy": 87.58,
+      "latency_ms": 0.35204997402615845,
+      "size_kb": 206.8876953125,
+      "gzip_kb": 190.935546875
+    },
+    "dynamic_quant": {
+      "accuracy": 89.11,
+      "latency_ms": 2.32170001254417,
+      "size_kb": 221.0615234375,
+      "gzip_kb": 164.7255859375
+    },
+    "static_quant": {
+      "accuracy": 89.15,
+      "latency_ms": 1.7729499959386885,
+      "size_kb": 213.5205078125,
+      "gzip_kb": 189.3056640625
+    },
+    "pruned+quant": {
+      "accuracy": 90.22,
+      "latency_ms": 1.1548000038601458,
+      "size_kb": 213.5205078125,
+      "gzip_kb": 135.818359375
+    },
+    "distilled+quant": {
+      "accuracy": 87.37,
+      "latency_ms": 1.1025999847333878,
+      "size_kb": 60.7705078125,
+      "gzip_kb": 51.0283203125
+    }
+  },
+  "manual_quantization": [
+    {
+      "bits": 8,
+      "type": "per-tensor",
+      "mse": 7.893769407019136e-07
+    },
+    {
+      "bits": 8,
+      "type": "per-channel",
+      "mse": 3.336562599542958e-07
+    },
+    {
+      "bits": 4,
+      "type": "per-tensor",
+      "mse": 0.0002590920776128769
+    },
+    {
+      "bits": 4,
+      "type": "per-channel",
+      "mse": 0.0001122316753026098
+    },
+    {
+      "bits": 2,
+      "type": "per-tensor",
+      "mse": 0.006015322171151638
+    },
+    {
+      "bits": 2,
+      "type": "per-channel",
+      "mse": 0.004314513877034187
+    }
+  ],
+  "onnx": {
+    "max_abs_diff": 6.67572021484375e-06,
+    "passed": true,
+    "latency_ms": 0.13555001351051033
+  }
+}
